@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DS Products | Pure Sri Lankan Spices</title>
+  <style>
+    :root {
+      --red: #991b1b;
+      --red-dark: #7f1d1d;
+      --gold: #eab308;
+      --gold-light: #fef9c3;
+      --cream: #fffbeb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --green: #15803d;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Sinhala", sans-serif;
+      color: var(--text);
+      background-color: #fafafa;
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--red-dark), var(--red));
+      color: #fff;
+      border-bottom: 5px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-size: 1.5rem;
+      letter-spacing: 0.5px;
+      color: #fff;
+    }
+    .brand span {
+      font-size: 0.85rem;
+      color: #fef08a;
+      display: block;
+    }
+    .controls {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    button.btn-pill {
+      border: 1px solid rgba(255,255,255,0.4);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    button.btn-pill:hover, button.btn-pill.active {
+      background: var(--gold);
+      color: #111827;
+      border-color: var(--gold);
+    }
+    .hero {
+      background: var(--cream);
+      border-bottom: 1px solid var(--border);
+      padding: 42px 20px;
+      text-align: center;
+    }
+    .hero h2 {
+      font-size: 2rem;
+      color: var(--red);
+      margin-bottom: 10px;
+    }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 20px;
+      color: #374151;
+      font-size: 1.05rem;
+    }
+    .hero-badges {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #78350f;
+    }
+    .hero-badges span {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      padding: 5px 12px;
+      border-radius: 20px;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 8px;
+    }
+    .section-head h3 {
+      font-size: 1.4rem;
+      color: var(--red);
+    }
+    .price-banner {
+      display: none;
+      background: #eff6ff;
+      border: 1px solid #93c5fd;
+      color: #1e40af;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 0.9rem;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .price-banner.show { display: flex; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-top {
+      padding: 18px;
+      color: #fff;
+      position: relative;
+    }
+    .bg-chilli { background: linear-gradient(135deg, #b91c1c, #dc2626); }
+    .bg-special { background: linear-gradient(135deg, #9a3412, #ea580c); }
+    .bg-curry { background: linear-gradient(135deg, #854d0e, #b45309); }
+    .bg-roasted { background: linear-gradient(135deg, #451a03, #78350f); }
+    .bg-turmeric { background: linear-gradient(135deg, #ca8a04, #eab308); color: #1f2937; }
+    .card-top h4 { font-size: 1.15rem; margin-bottom: 4px; }
+    .card-top p { font-size: 0.85rem; opacity: 0.92; }
+    .card-body {
+      padding: 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .size-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .size-btn {
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .size-btn.active {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+    }
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding: 8px 10px;
+      background: var(--cream);
+      border-radius: 8px;
+    }
+    .price-display {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--red-dark);
+    }
+    .price-input {
+      width: 110px;
+      padding: 5px 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      border: 2px solid #2563eb;
+      border-radius: 6px;
+      text-align: right;
+    }
+    .qty-row {
+      display: flex;
+      gap: 8px;
+    }
+    .qty-input {
+      width: 65px;
+      padding: 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: 600;
+    }
+    .add-btn {
+      flex: 1;
+      background: var(--red);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .add-btn:hover { background: var(--red-dark); }
+    .order-box {
+      margin-top: 36px;
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .cart-list {
+      margin: 14px 0;
+      border-top: 1px solid var(--border);
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #dc2626;
+      font-weight: 700;
+      cursor: pointer;
+      margin-left: 10px;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .form-grid input, .form-grid select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .wa-btn {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 13px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .wa-btn:hover { background: #166534; }
+    footer {
+      background: #111827;
+      color: #f3f4f6;
+      margin-top: 48px;
+      padding: 32px 20px;
+      border-top: 4px solid var(--gold);
+    }
+    .footer-grid {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+    footer h4 { color: var(--gold); margin-bottom: 8px; }
+    footer p, footer a { color: #d1d5db; font-size: 0.92rem; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-wrap">
+    <div class="brand">
+      <h1>DS PRODUCTS</h1>
+      <span data-en="Pure Sri Lankan Spices • Wholesale & Retail" data-si="පිරිසිදු දේශීය කුළුබඩු • තොග සහ සිල්ලර">Pure Sri Lankan Spices • Wholesale & Retail</span>
+    </div>
+    <div class="controls">
+      <button class="btn-pill" id="langBtn" onclick="toggleLang()">සිංහල</button>
+      <button class="btn-pill" id="editBtn" onclick="toggleEditMode()" data-en="✎ Edit Prices" data-si="✎ මිල ගණන් වෙනස් කරන්න">✎ Edit Prices</button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <h2 data-en="Freshly Milled, 100% Pure Sri Lankan Spices" data-si="නැවුම්ව අඹරන ලද 100% පිරිසිදු දේශීය කුළුබඩු">Freshly Milled, 100% Pure Sri Lankan Spices</h2>
+  <p data-en="Sun-dried, carefully cleaned, and hygienically packed in Polgampala for households, grocery shops, hotels, and caterers." data-si="පොල්ගම්පලදී පිරිසිදුව සකසා ඇසුරුම් කරන ලද උසස් තත්ත්වයේ මිරිස් කුඩු, කෑලි මිරිස්, තුනපහ සහ කහ කුඩු.">Sun-dried, carefully cleaned, and hygienically packed in Polgampala for households, grocery shops, hotels, and caterers.</p>
+  <div class="hero-badges">
+    <span data-en="✓ No Artificial Colors" data-si="✓ කෘත්‍රිම වර්ණක නොමැත">✓ No Artificial Colors</span>
+    <span data-en="✓ Retail Pouches (50g–500g)" data-si="✓ සිල්ලර ඇසුරුම් (50g–500g)">✓ Retail Pouches (50g–500g)</span>
+    <span data-en="✓ Bulk HoReCa Packs (1kg–5kg)" data-si="✓ තොග ඇසුරුම් (1kg–5kg)">✓ Bulk HoReCa Packs (1kg–5kg)</span>
+  </div>
+</section>
+
+<main class="container">
+  <div class="section-head">
+    <h3 data-en="Our Spice Collection" data-si="අපගේ කුළුබඩු නිෂ්පාදන">Our Spice Collection</h3>
+    <span style="font-size:0.9rem; color:var(--muted);" data-en="Select pack size & add to order" data-si="ඇසුරුම් ප්‍රමාණය තෝරා ඇණවුමට එක් කරන්න">Select pack size & add to order</span>
+  </div>
+
+  <div class="price-banner" id="priceBanner">
+    <span data-en="Price Edit Mode Active: Type new LKR prices directly in the boxes. Changes save automatically on this device." data-si="මිල වෙනස් කිරීමේ පහසුකම සක්‍රීයයි: නව මිල ගණන් ඇතුළත් කරන්න. එය ස්වයංක්‍රීයව සුරැකේ.">Price Edit Mode Active: Type new LKR prices directly in the boxes. Changes save automatically on this device.</span>
+    <button onclick="resetPrices()" style="background:#1d4ed8;color:#fff;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600;" data-en="Reset Default Prices" data-si="මුල් මිල ගණන් වෙත">Reset Default Prices</button>
+  </div>
+
+  <div class="grid" id="productGrid"></div>
+
+  <section class="order-box" id="orderSection">
+    <h3 style="color:var(--red);" data-en="Quick Order & Wholesale Inquiry" data-si="ඉක්මන් ඇණවුම් සහ තොග විමසීම්">Quick Order & Wholesale Inquiry</h3>
+    <p style="font-size:0.9rem; color:var(--muted);" data-en="Build your list above and send directly to DS Products via WhatsApp (077 951 6183)." data-si="ඉහතින් ඔබට අවශ්‍ය නිෂ්පාදන තෝරා WhatsApp (077 951 6183) හරහා කෙලින්ම ඇණවුම් කරන්න.">Build your list above and send directly to DS Products via WhatsApp (077 951 6183).</p>
+
+    <div class="cart-list" id="cartList"></div>
+    <div style="text-align:right; font-weight:700; font-size:1.1rem; margin-bottom:14px;" id="cartTotal">Total: LKR 0.00</div>
+
+    <div class="form-grid">
+      <input type="text" id="custName" placeholder="Your Name / Shop Name (ඔබේ නම / වෙළඳසැලේ නම)" />
+      <input type="text" id="custTown" placeholder="Town / Delivery Area (නගරය / ප්‍රදේශය)" />
+      <select id="orderType">
+        <option value="Retail / Home Order">Retail / Home Order (සිල්ලර ඇණවුම)</option>
+        <option value="Shop Wholesale Order">Shop Wholesale Order (වෙළඳසැල් තොග ඇණවුම)</option>
+        <option value="Hotel / Catering Bulk">Hotel / Catering Bulk (හෝටල් / උත්සව තොග)</option>
+      </select>
+    </div>
+
+    <button class="wa-btn" onclick="sendWhatsApp()" data-en="📲 Send Order via WhatsApp (077 951 6183)" data-si="📲 WhatsApp හරහා ඇණවුම යවන්න (077 951 6183)">📲 Send Order via WhatsApp (077 951 6183)</button>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h4>DS PRODUCTS</h4>
+      <p data-en="Quality Sri Lankan Spice Milling & Packaging." data-si="උසස් තත්ත්වයේ දේශීය කුළුබඩු නිෂ්පාදකයෝ.">Quality Sri Lankan Spice Milling & Packaging.</p>
+    </div>
+    <div>
+      <h4 data-en="Factory & Office Address" data-si="ලිපිනය">Factory & Office Address</h4>
+      <p>328, Galagangoda,<br>Kurupita Rd, Polgampala.</p>
+    </div>
+    <div>
+      <h4 data-en="Call & WhatsApp Orders" data-si="දුරකථන සහ WhatsApp">Call & WhatsApp Orders</h4>
+      <p><a href="tel:+94779516183">077 951 6183</a><br><a href="https://wa.me/94779516183" target="_blank">Chat on WhatsApp</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const defaultProducts = [
+    {
+      id: "chilli_powder",
+      enName: "Chilli Powder",
+      siName: "මිරිස් කුඩු",
+      enDesc: "Vibrant red, pure sun-dried chilli powder with rich natural heat.",
+      siDesc: "හොඳින් වියළා අඹරන ලද පිරිසිදු රතු මිරිස් කුඩු.",
+      theme: "bg-chilli",
+      prices: { "50g": 145, "100g": 280, "500g": 1320, "1kg": 2500 }
+    },
+    {
+      id: "chilli_specials",
+      enName: "Chilli Specials (Pieces / Flakes)",
+      siName: "කෑලි මිරිස් (Special)",
+      enDesc: "Coarse-cut stemless chilli pieces for tempering, devilled dishes & sambols.",
+      siDesc: "තෙම්පරාදු සහ සම්බෝල සඳහා විශේෂයෙන් සැකසූ කෑලි මිරිස්.",
+      theme: "bg-special",
+      prices: { "50g": 150, "100g": 290, "500g": 1380, "1kg": 2600 }
+    },
+    {
+      id: "curry_unroasted",
+      enName: "Curry Powder (Unroasted)",
+      siName: "අමු තුනපහ කුඩු",
+      enDesc: "Aromatic 8-spice Ceylon blend ideal for vegetable, dhal & white curries.",
+      siDesc: "එළවළු, පරිප්පු සහ කිරි හොදි සඳහා සුවඳවත් අමු තුනපහ.",
+      theme: "bg-curry",
+      prices: { "50g": 95, "100g": 175, "500g": 820, "1kg": 1580 }
+    },
+    {
+      id: "curry_roasted",
+      enName: "Curry Powder (Roasted)",
+      siName: "බැදපු තුනපහ කුඩු",
+      enDesc: "Slow-roasted dark spice blend for rich chicken, fish, meat & polos curries.",
+      siDesc: "මස්, මාළු සහ පොළොස් ව්‍යංජන සඳහා පදමට බැද අඹරන ලද තුනපහ.",
+      theme: "bg-roasted",
+      prices: { "50g": 105, "100g": 190, "500g": 870, "1kg": 1680 }
+    },
+    {
+      id: "turmeric",
+      enName: "Turmeric Powder",
+      siName: "කහ කුඩු",
+      enDesc: "100% pure high-curcumin local turmeric for natural golden color and aroma.",
+      siDesc: "ස්වභාවික රන්වන් පැහැය සහ සුවඳ ඇති 100% පිරිසිදු දේශීය කහ කුඩු.",
+      theme: "bg-turmeric",
+      prices: { "50g": 135, "100g": 250, "500g": 1140, "1kg": 2200 }
+    }
+  ];
+
+  let products = JSON.parse(localStorage.getItem("ds_products_prices")) || JSON.parse(JSON.stringify(defaultProducts));
+  let selectedSizes = {};
+  products.forEach(p => selectedSizes[p.id] = "100g");
+  let lang = "en";
+  let editMode = false;
+  let cart = [];
+
+  function savePrices() {
+    localStorage.setItem("ds_products_prices", JSON.stringify(products));
+  }
+
+  function resetPrices() {
+    products = JSON.parse(JSON.stringify(defaultProducts));
+    savePrices();
+    renderProducts();
+    renderCart();
+  }
+
+  function toggleLang() {
+    lang = lang === "en" ? "si" : "en";
+    document.getElementById("langBtn").textContent = lang === "en" ? "සිංහල" : "English";
+    document.querySelectorAll("[data-en]").forEach(el => {
+      el.textContent = el.getAttribute(`data-${lang}`);
+    });
+    renderProducts();
+    renderCart();
+  }
+
+  function toggleEditMode() {
+    editMode = !editMode;
+    const btn = document.getElementById("editBtn");
+    btn.classList.toggle("active", editMode);
+    document.getElementById("priceBanner").classList.toggle("show", editMode);
+    renderProducts();
+  }
+
+  function selectSize(prodId, size) {
+    selectedSizes[prodId] = size;
+    renderProducts();
+  }
+
+  function updatePrice(prodId, size, val) {
+    const num = parseFloat(val);
+    if (!isNaN(num) && num >= 0) {
+      const prod = products.find(p => p.id === prodId);
+      prod.prices[size] = num;
+      savePrices();
+      renderCart();
+    }
+  }
+
+  function renderProducts() {
+    const grid = document.getElementById("productGrid");
+    grid.innerHTML = "";
+    products.forEach(p => {
+      const activeSize = selectedSizes[p.id];
+      const currentPrice = p.prices[activeSize];
+      const name = lang === "en" ? p.enName : p.siName;
+      const desc = lang === "en" ? p.enDesc : p.siDesc;
+      const addLabel = lang === "en" ? "+ Add to Order" : "+ ඇණවුමට එක් කරන්න";
+
+      const sizesHtml = Object.keys(p.prices).map(sz =>
+        `<button class="size-btn ${sz === activeSize ? 'active' : ''}" onclick="selectSize('${p.id}','${sz}')">${sz}</button>`
+      ).join("");
+
+      const priceControl = editMode
+        ? `<input type="number" class="price-input" value="${currentPrice}" onchange="updatePrice('${p.id}','${activeSize}', this.value)" />`
+        : `<span class="price-display">LKR ${currentPrice.toLocaleString()}</span>`;
+
+      grid.innerHTML += `
+        <div class="card">
+          <div class="card-top ${p.theme}">
+            <h4>${name}</h4>
+            <p>${desc}</p>
+          </div>
+          <div class="card-body">
+            <div>
+              <div class="size-pills">${sizesHtml}</div>
+              <div class="price-row">
+                <span style="font-size:0.85rem;font-weight:600;">${activeSize} ${lang === 'en' ? 'Price' : 'මිල'}:</span>
+                ${priceControl}
+              </div>
+            </div>
+            <div class="qty-row">
+              <input type="number" id="qty_${p.id}" class="qty-input" value="1" min="1" />
+              <button class="add-btn" onclick="addToCart('${p.id}')">${addLabel}</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  function addToCart(prodId) {
+    const prod = products.find(p => p.id === prodId);
+    const size = selectedSizes[prodId];
+    const qty = parseInt(document.getElementById(`qty_${prodId}`).value) || 1;
+    const existing = cart.find(item => item.prodId === prodId && item.size === size);
+    if (existing) {
+      existing.qty += qty;
+    } else {
+      cart.push({ prodId, size, qty });
+    }
+    renderCart();
+  }
+
+  function removeCartItem(index) {
+    cart.splice(index, 1);
+    renderCart();
+  }
+
+  function renderCart() {
+    const listEl = document.getElementById("cartList");
+    const totalEl = document.getElementById("cartTotal");
+    if (cart.length === 0) {
+      listEl.innerHTML = `<p style="padding:12px 0; color:var(--muted); font-size:0.9rem;">${lang === 'en' ? 'No items added yet.' : 'තවමත් නිෂ්පාදන එක් කර නොමැත.'}</p>`;
+      totalEl.textContent = "Total: LKR 0.00";
+      return;
+    }
+    let total = 0;
+    listEl.innerHTML = cart.map((item, idx) => {
+      const prod = products.find(p => p.id === item.prodId);
+      const unitPrice = prod.prices[item.size];
+      const sub = unitPrice * item.qty;
+      total += sub;
+      const label = lang === "en" ? prod.enName : prod.siName;
+      return `
+        <div class="cart-item">
+          <div><strong>${label}</strong> (${item.size}) × ${item.qty}</div>
+          <div>
+            <span>LKR ${sub.toLocaleString()}</span>
+            <button class="remove-btn" onclick="removeCartItem(${idx})">✕</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+    totalEl.textContent = `Total: LKR ${total.toLocaleString()}.00`;
+  }
+
+  function sendWhatsApp() {
+    const name = document.getElementById("custName").value.trim() || "Customer";
+    const town = document.getElementById("custTown").value.trim() || "Not specified";
+    const type = document.getElementById("orderType").value;
+
+    let lines = [
+      `*DS PRODUCTS - NEW ORDER*`,
+      `Customer: ${name}`,
+      `Area: ${town}`,
+      `Type: ${type}`,
+      `-------------------------`
+    ];
+
+    if (cart.length === 0) {
+      lines.push(`Please send me your latest wholesale/retail price list.`);
+    } else {
+      let total = 0;
+      cart.forEach(item => {
+        const prod = products.find(p => p.id === item.prodId);
+        const sub = prod.prices[item.size] * item.qty;
+        total += sub;
+        lines.push(`• ${prod.enName} (${item.size}) x ${item.qty} = LKR ${sub.toLocaleString()}`);
+      });
+      lines.push(`-------------------------`);
+      lines.push(`*Estimated Total: LKR ${total.toLocaleString()}*`);
+    }
+
+    const url = `https://wa.me/94779516183?text=${encodeURIComponent(lines.join("
+"))}`;
+    window.open(url, "_blank");
+  }
+
+  renderProducts();
+  renderCart();
+</script>
+</body>
+</html>
