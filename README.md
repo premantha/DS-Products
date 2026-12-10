@@ -1,6 +1,9 @@
+
 # DS Products — Pure Sri Lankan Spices
 
 Official product catalog and WhatsApp ordering page for **DS Products**, based in Polgampala, Sri Lanka.
+
+🌐 **Live Website:** [Visit DS Products Online](https://github.io)
 
 ## Our Products
 * **Chilli Powder** (50g, 100g, 500g, 1kg)
@@ -12,3 +15,4 @@ Official product catalog and WhatsApp ordering page for **DS Products**, based i
 ## Contact & Orders
 * **Phone / WhatsApp:** 077 951 6183
 * **Address:** 328, Galagangoda, Kurupita Rd, Polgampala
+
